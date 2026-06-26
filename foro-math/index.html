@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Pala MathForo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#121214',
+                        'dark-card': '#1a1a1e',
+                        'dark-border': '#2a2a30',
+                        'lemon-lime': '#ccff00',
+                        'lemon-dim': '#a3cc00'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fondo con patrones matemáticos sutiles usando SVG en línea */
+        .math-bg {
+            background-color: #121214;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ctext x='10' y='30' fill='%23ffffff' opacity='0.03' font-size='12' font-family='Courier'%3E%E2%88%91x%3C/text%3E%3Ctext x='70' y='20' fill='%23ccff00' opacity='0.02' font-size='14' font-family='Courier'%3Edy/dx%3C/text%3E%3Ctext x='40' y='70' fill='%23ffffff' opacity='0.03' font-size='10' font-family='Courier'%3Elim(x%E2%86%92%E2%88%9E)%3C/text%3E%3Ccircle cx='85' cy='75' r='8' stroke='%23ffffff' stroke-width='1' fill='none' opacity='0.02'/%3E%3Cpath d='M10,80 Q25,50 40,80 T70,80' stroke='%23ccff00' stroke-width='1' fill='none' opacity='0.02'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="math-bg text-gray-200 min-h-screen font-sans flex flex-col">
+
+    <header class="bg-dark-card border-b border-dark-border sticky top-0 z-50 backdrop-blur-md bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <div class="flex items-center gap-3">
+                    <div class="bg-dark-bg p-2.5 rounded-xl border border-lemon-lime/30 shadow-[0_0_15px_rgba(204,255,0,0.1)]">
+                        <svg class="w-8 height-8 text-lemon-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 2L11 8" />
+                            <path d="M14 2L17 5" />
+                            <path d="M6 13 L11 8 L16 13 C16 17, 13 22, 9 22 C5 22, 2 17, 6 13 Z" />
+                            <path d="M8 15 Q10 14 9 17" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-lemon-lime block">Comunidad Alfa</span>
+                        <h1 class="text-xl md:text-2xl font-black tracking-tight text-white flex items-center gap-1">
+                            La Pala <span class="text-lemon-lime font-mono">MathForo</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+                    <a href="#" class="text-lemon-lime border-b-2 border-lemon-lime px-1 py-2">Inicio</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors px-1 py-2">Cálculo</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors px-1 py-2">Álgebra</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors px-1 py-2">Desafíos</a>
+                </nav>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="openModal()" class="bg-lemon-lime text-black font-bold px-4 py-2.5 rounded-lg text-sm hover:bg-lemon-dim transition-all shadow-[0_4px_14px_rgba(204,255,0,0.3)] transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-plus mr-1.5"></i> Plantear Problema
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
+        
+        <aside class="space-y-6 lg:col-span-1">
+            <div class="bg-dark-card border border-dark-border rounded-xl p-5">
+                <h3 class="text-xs font-bold uppercase text-lemon-lime tracking-wider mb-4">Categorías</h3>
+                <ul class="space-y-2 text-sm">
+                    <li>
+                        <a href="#" class="flex justify-between items-center p-2 rounded-lg bg-dark-bg border-l-4 border-lemon-lime text-white font-medium">
+                            <span><span class="font-mono text-lemon-lime mr-2">∫</span>Límites y Derivadas</span>
+                            <span class="bg-dark-border px-2 py-0.5 rounded text-xs">14</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex justify-between items-center p-2 rounded-lg hover:bg-dark-bg border-l-4 border-transparent text-gray-400 hover:text-white transition-all">
+                            <span><span class="font-mono text-gray-500 mr-2">∑</span>Series y Sucesiones</span>
+                            <span class="bg-dark-border px-2 py-0.5 rounded text-xs">8</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex justify-between items-center p-2 rounded-lg hover:bg-dark-bg border-l-4 border-transparent text-gray-400 hover:text-white transition-all">
+                            <span><span class="font-mono text-gray-500 mr-2">√</span>Álgebra Lineal</span>
+                            <span class="bg-dark-border px-2 py-0.5 rounded text-xs">23</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-dark-card border border-dark-border rounded-xl p-5 relative overflow-hidden group">
+                <div class="absolute -right-6 -bottom-6 text-gray-800/20 font-mono text-7xl select-none group-hover:scale-110 transition-transform">
+                    ∂x
+                </div>
+                <h4 class="text-sm font-bold text-white mb-2">¿Listo para "agarrar la pala"?</h4>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Aquí no solo teorizamos, ni mucho menos memorizamos fórmulas. Resolvemos, demostramos y trabajamos el código duro de las matemáticas abstractas.
+                </p>
+            </div>
+        </aside>
+
+        <section class="lg:col-span-3 space-y-4" id="forum-posts">
+            </section>
+    </main>
+
+    <div id="newPostModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-dark-card border border-dark-border w-full max-w-lg rounded-xl overflow-hidden shadow-2xl transform scale-95 transition-all">
+            <div class="p-6 border-b border-dark-border flex justify-between items-center">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-lemon-lime font-mono">f'(x)</span> Nuevo Post Matemático
+                </h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-white text-xl">&times;</button>
+            </div>
+            <form id="postForm" class="p-6 space-y-4" onsubmit="createPost(event)">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Título del problema</label>
+                    <input type="text" id="postTitle" required class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-lemon-lime transition-colors" placeholder="Ej: Duda con el límite cuando x tiende a infinito">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Ecuación o Fórmula Clave</label>
+                    <input type="text" id="postFormula" class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-2.5 text-lemon-lime font-mono text-sm focus:outline-none focus:border-lemon-lime transition-colors" placeholder="Ej: lim (x->0) (sin x / x) = 1">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Explicación / Desarrollo</label>
+                    <textarea id="postContent" rows="4" required class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-lemon-lime transition-colors text-sm" placeholder="Describe detalladamente dónde te has trabado..."></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition-colors">Cancelar</button>
+                    <button type="submit" class="bg-lemon-lime text-black font-bold px-5 py-2 rounded-lg text-sm hover:bg-lemon-dim transition-colors shadow-lg">Publicar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-dark-card border-t border-dark-border mt-12 py-6 text-center text-xs text-gray-500">
+        <p>&copy; 2026 La Pala MathForo • <span class="font-mono text-lemon-lime">∫ dx = x + C</span> • Desarrollado con rigurosidad matemática.</p>
+    </footer>
+
+    <script>
+        // Base de datos inicial simulada (Local Storage ready)
+        let posts = JSON.parse(localStorage.getItem('math_posts')) || [
+            {
+                id: 1,
+                title: "Demostración de la convergencia de la serie armónica modificada",
+                formula: "∑ (1 / n^(1+ε)) < ∞",
+                content: "Estoy intentando refinar la cota superior para el caso donde ε tiende a cero de forma dinámica. ¿Alguien tiene a mano el criterio de la integral aplicado a este diseño de paso?",
+                author: "Gauß_99",
+                likes: 24,
+                replies: 7,
+                tag: "Series"
+            },
+            {
+                id: 2,
+                title: "Optimización de volumen usando multiplicadores de Lagrange",
+                formula: "∇f = λ∇g",
+                content: "Diseñando un contenedor con restricciones de material geométrico. Adjunto la derivada parcial respecto al radio pero el sistema no lineal se me está resistiendo.",
+                author: "Hypatia_X",
+                likes: 18,
+                replies: 3,
+                tag: "Derivadas"
+            }
+        ];
+
+        const postsContainer = document.getElementById('forum-posts');
+        const modal = document.getElementById('newPostModal');
+
+        // Renderizar posts en el feed
+        function renderPosts() {
+            postsContainer.innerHTML = '';
+            posts.forEach(post => {
+                postsContainer.innerHTML += `
+                    <article class="bg-dark-card border border-dark-border rounded-xl p-6 hover:border-lemon-lime/40 transition-all duration-300 shadow-sm relative group">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <span class="inline-block text-[10px] uppercase font-bold tracking-wider text-lemon-lime bg-lemon-lime/10 px-2 py-0.5 rounded-md mb-3 border border-lemon-lime/20">
+                                    ${post.tag}
+                                </span>
+                                <h2 class="text-lg font-bold text-white hover:text-lemon-lime transition-colors cursor-pointer mb-2">
+                                    ${post.title}
+                                </h2>
+                                
+                                ${post.formula ? `
+                                <div class="bg-dark-bg/80 border-l-2 border-lemon-lime p-3 rounded-r-lg my-3 font-mono text-sm text-lemon-lime/90 overflow-x-auto">
+                                    ${post.formula}
+                                </div>
+                                ` : ''}
+
+                                <p class="text-sm text-gray-400 line-clamp-3 mb-4">
+                                    ${post.content}
+                                </p>
+
+                                <div class="flex items-center gap-4 text-xs text-gray-500">
+                                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-user text-gray-600"></i> Por <strong class="text-gray-300">${post.author}</strong></span>
+                                    <span>•</span>
+                                    <button onclick="likePost(${post.id})" class="flex items-center gap-1 hover:text-lemon-lime transition-colors">
+                                        <i class="fa-regular fa-thumbs-up"></i> <span>${post.likes}</span>
+                                    </button>
+                                    <span>•</span>
+                                    <span class="flex items-center gap-1"><i class="fa-regular fa-comment"></i> ${post.replies} respuestas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+            // Guardar cambios persistentes locales
+            localStorage.setItem('math_posts', JSON.stringify(posts));
+        }
+
+        // Abrir y Cerrar Modal
+        function openModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('postForm').reset();
+        }
+
+        // Crear un nuevo Post
+        function createPost(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('postTitle').value;
+            const formula = document.getElementById('postFormula').value;
+            const content = document.getElementById('postContent').value;
+
+            const newPost = {
+                id: Date.now(),
+                title: title,
+                formula: formula,
+                content: content,
+                author: "Anónimo_Cálculo",
+                likes: 0,
+                replies: 0,
+                tag: "Límites y Derivadas"
+            };
+
+            posts.unshift(newPost); // Agregar al inicio
+            renderPosts();
+            closeModal();
+        }
+
+        // Sistema de likes simple
+        function likePost(id) {
+            posts = posts.map(post => {
+                if(post.id === id) {
+                    return { ...post, likes: post.likes + 1 };
+                }
+                return post;
+            });
+            renderPosts();
+        }
+
+        // Inicializar la aplicación al cargar
+        renderPosts();
+    </script>
+</body>
+</html>
